@@ -298,6 +298,7 @@ function BlockBody({ block, collapsed }: { block: LessonFlowBlock; collapsed: bo
             <RichLessonContent
               doc={parseTiptap(paragraph.content)}
               className="text-xs text-muted-foreground"
+              frame={false}
             />
           )
         )}

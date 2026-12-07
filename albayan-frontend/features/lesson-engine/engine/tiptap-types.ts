@@ -48,7 +48,7 @@ export interface TiptapDiagramNode {
   attrs?: { content?: string };
 }
 
-export type TiptapInlineNode = TiptapTextNode | TiptapParagraphNode;
+export type TiptapInlineNode = TiptapTextNode | TiptapParagraphNode | TiptapHardBreakNode;
 
 export type TiptapBlockNode =
   | TiptapParagraphNode
