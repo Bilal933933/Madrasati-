@@ -7,17 +7,17 @@ import {
   WebSocketGateway,
 } from '@nestjs/websockets';
 import { Socket } from 'socket.io';
-import { AiSessionGuard } from '../auth/ai-session.guard.js';
-import { LoggerService } from '../common/logger/logger.service.js';
-import { CustomValidationPipe } from '../common/pipes/validation.pipe.js';
-import { corsOrigins } from '../common/security/cors.config.js';
+import { AiSessionGuard } from '../../shared/auth/ai-session.guard.js';
+import { LoggerService } from '../../shared/common/logger/logger.service.js';
+import { CustomValidationPipe } from '../../shared/common/pipes/validation.pipe.js';
+import { corsOrigins } from '../../shared/common/security/cors.config.js';
 import { ChatService } from './chat.service.js';
 import { GenerateQuestionDto } from './dto/generate-question.dto.js';
-import { SendQuestionDto } from './dto/send-question.dto.js';
+import { SendQuestionDto } from '../../shared/dto/send-question.dto.js';
 import {
   messageOf,
   statusOf,
-} from '../common/errors/global-exception.filter.js';
+} from '../../shared/common/errors/global-exception.filter.js';
 
 @WebSocketGateway({
   namespace: 'chat',

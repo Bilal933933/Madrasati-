@@ -7,15 +7,15 @@ import {
   WebSocketGateway,
 } from '@nestjs/websockets';
 import { Socket } from 'socket.io';
-import { AiSessionGuard } from '../v1/auth/ai-session.guard.js';
-import { LoggerService } from '../v1/common/logger/logger.service.js';
-import { CustomValidationPipe } from '../v1/common/pipes/validation.pipe.js';
-import { corsOrigins } from '../v1/common/security/cors.config.js';
+import { AiSessionGuard } from '../shared/auth/ai-session.guard.js';
+import { LoggerService } from '../shared/common/logger/logger.service.js';
+import { CustomValidationPipe } from '../shared/common/pipes/validation.pipe.js';
+import { corsOrigins } from '../shared/common/security/cors.config.js';
 import {
   codeOf,
   messageOf,
   statusOf,
-} from '../v1/common/errors/global-exception.filter.js';
+} from '../shared/common/errors/global-exception.filter.js';
 import { SendMessageDto } from './dto/send-message.dto.js';
 import { SmartAssistantService } from './smart-assistant.service.js';
 

@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { AiTicketService } from '../v1/auth/jwt.service.js';
-import { GeminiService, type ChatTurn } from '../v1/ai/gemini.service.js';
-import { PromptBuilder } from '../v1/ai/prompt-builder.js';
-import { AppError } from '../v1/common/errors/app-error.js';
-import { ErrorCode } from '../v1/common/errors/error-codes.js';
-import { RagService } from '../v1/knowledge/rag.service.js';
-import { ContextService } from '../v1/student-context/context.service.js';
-import type { StudentContext } from '../v1/student-context/context.types.js';
-import { ThreadsService } from '../v1/threads/threads.service.js';
+import { AiTicketService } from '../shared/auth/jwt.service.js';
+import { GeminiService, type ChatTurn } from '../shared/ai/gemini.service.js';
+import { PromptBuilder } from '../shared/ai/prompt-builder.js';
+import { AppError } from '../shared/common/errors/app-error.js';
+import { ErrorCode } from '../shared/common/errors/error-codes.js';
+import { RagService } from '../shared/knowledge/rag.service.js';
+import { ContextService } from '../shared/student-context/context.service.js';
+import type { StudentContext } from '../shared/student-context/context.types.js';
+import { ThreadsService } from '../shared/threads/threads.service.js';
 
 export interface SmartAssistantStatus {
   name: string;

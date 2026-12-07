@@ -1,98 +1,87 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# albayan-ai-tutor
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+خدمة المساعد الذكي لمنصة **مدرستي** — NestJS + PostgreSQL، مع مشغّل وكيل DSH
+في الإصدار الثالث.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
-
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+## التشغيل
 
 ```bash
-$ npm install
+npm install
+cp .env.example .env      # املأ DATABASE_URL والأسرار
+npm run start:dev         # تطوير
+npm run build && npm run start:prod
 ```
 
-## Compile and run the project
+المتغيرات الأساسية موثّقة في `.env.example`. لا تُكتب الأسرار في الملفات:
+استخدم متغيرات البيئة أو `{env:NAME}`.
 
-```bash
-# development
-$ npm run start
+## البنية
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+```
+src/
+  app.module.ts        جذر التركيب: Logger/Config/Throttler/Prisma/Auth + V3Module
+  main.ts              الإقلاع، Helmet، CORS، إغلاق لطيف
+  shared/              النواة المشتركة: المعرفة (RAG)، سياق الطالب، المحادثات، المصادقة
+  v3/                  الحزمة الفعّالة — وكيل DSH
+    agent/
+      agent-chat.gateway.ts       Socket.IO (namespace: agent)
+      agent-runtime.controller.ts REST للمشغّل
+      agent-chat.service.ts       حالة الاستخدام الموحّدة (ملكية/حفظ/دور)
+      agent-runtime.service.ts    التنسيق: الاعتماد، الإغلاق، المقاييس، الخمول
+      turn-scheduler.ts           طابور الأدوار والسعة والحجز والمهلة
+      turn-executor.ts            تنفيذ دور واحد: الجلسة، السياق، استدعاء DSH
+      session-pool.ts             الجلسات الحيّة: الإنشاء، الإخلاء، LRU، الإيقاف
+      runtime-settings.ts         قراءة متغيرات التشغيل والتحقق منها
+      runtime-metrics.ts          العدّادات ولقطة المقاييس
+      user-question-broker.ts     أسئلة النموذج المعلّقة
+      dsh-session.ts              عملية DSH واحدة + JSON-RPC
+      json-rpc-lines.ts           ناقل JSON-RPC على stdio
+      agent-bridge.client.ts      حذف موقّع HMAC عبر الجسر
+      session-id.ts               اشتقاق معرّف الجلسة من threadId
+      prompt/                     تنسيق سياق الطالب والمنهج وتصنيف النية
+    threads/           AgentThreadsService: إيقاف DSH ثم الجلسة ثم الصف
+  v1/, v2/             إصداران سابقان محفوظان للمرجع، مستبعدان من البناء
 ```
 
-## Run tests
+- الحزمة الفعّالة مثبتة في `app.module.ts`؛ لا يوجد تبديل وقت التشغيل.
+- قناة الواجهة: Socket.IO namespace باسم `agent`، ومسار REST: `POST /api/agent/threads/:id/prompt`.
+- مقاييس مجمّعة (بلا بيانات شخصية): `GET /api/agent/metrics`.
+- ملكية المحادثة تُفحص على الخادم قبل أي حفظ أو تشغيل، ومعرّف جلسة DSH يُشتق من `threadId`.
+- الطلبات تتسلسل في طابور محدود: دور واحد لكل محادثة، سقف جلسات لكل طالب،
+  ومهلة انتظار. عند SIGTERM تُرفض الطلبات الجديدة ويُمنح الجاري مهلة ثم تُغلق الجلسات (drain).
 
-```bash
-# unit tests
-$ npm run test
+## التوسّع الأفقي
 
-# e2e tests
-$ npm run test:e2e
+القرار والحدود موثّقة في `docs/scaling-decision.md`: نشر نسخة واحدة الآن، والتوسّع
+الأفقي يحتاج توجيهًا لاصقًا (sticky) لكل محادثة أو مخزن جلسات مشتركًا.
 
-# test coverage
-$ npm run test:cov
-```
+## الأوامر
 
-## Deployment
+| الأمر | الوظيفة |
+|---|---|
+| `npm run start:dev` | تشغيل تطويري |
+| `npm run build` | بناء إلى `dist` (يستبعد v1/v2 والمواصفات) |
+| `npm test` | اختبارات Jest |
+| `npm run test:live` | اختبار حي: دخول طالب، استرجاع، رد DSH، أخطاء (انظر `test/live/README.md`) |
+| `npm run lint` | ESLint |
+| `npx jest src/v3 --runInBand` | اختبارات الحزمة الفعّالة وحدها |
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## متطلبات وكيل DSH
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+`AGENT_RUNTIME_ENABLED=true` مع `AGENT_DSH_BIN` و`AGENT_DSH_HOME` و`AGENT_WORK_ROOT`
+ومزوّد النموذج. عند التعطيل يفشل الطلب بـ503 صراحةً بدل تشغيل عملية.
+`AGENT_DSH_PERMISSION_MODE` (افتراضيًا `student`) يُمرَّر في `session/resume`
+ويجب أن يطابق preset معرّفًا في بروفايل `madrasati` (read-only + never).
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+`AGENT_MODEL` هو الموديل الأساسي، و`AGENT_MODEL_FALLBACKS` سلسلة بدائل مفصولة
+بفواصل. حصة Google المجانية تُحسب لكل مفتاح/مشروع ولكل موديل، لذلك تُقرأ المفاتيح
+من `GEMINI_API_KEY` ثم `GEMINI_API_KEY_2..9` (أو `AGENT_GOOGLE_API_KEYS` صريحًا)،
+وتُرتَّب المسارات موديلًا ثم مفتاحًا: تُستنفد كل مفاتيح الموديل الأساسي قبل الانتقال
+إلى الموديل التالي. عند استنفاد حصة مسار (429 / RESOURCE_EXHAUSTED) أو تعذّر
+تشغيل موديله تُوقَف الجلسة وتُستأنف على المسار التالي ثم يُعاد الدور نفسه؛
+ويُحتفظ بمهلة تبريد لكل مسار حسب `retry in Xs` في رسالة المزوّد، فلا تعيد
+الجلسات الجديدة تجربته قبل تعافيه. عند استنفاد السلسلة كلها يُعاد 502 كما كان.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+المفتاح يُمرَّر لكل عملية DSH عبر `GOOGLE_API_KEY` في بيئتها. إن وُجد مفتاح محفوظ
+بالاسم نفسه في `$DSH_HOME/.credentials.yaml` فهو يتقدّم على البيئة، فاحذف السطر
+`GOOGLE_API_KEY` من قسم `refs` هناك إن أردت أن يعمل التوزيع على المفاتيح.

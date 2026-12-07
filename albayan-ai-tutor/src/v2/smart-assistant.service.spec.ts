@@ -1,4 +1,4 @@
-import { AppError } from '../v1/common/errors/app-error.js';
+import { AppError } from '../shared/common/errors/app-error.js';
 import { SmartAssistantService } from './smart-assistant.service.js';
 
 function createService(): SmartAssistantService {

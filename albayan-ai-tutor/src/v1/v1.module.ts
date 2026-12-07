@@ -2,19 +2,19 @@ import { ExecutionContext, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import { AiModule } from './ai/ai.module.js';
-import { AuthModule } from './auth/auth.module.js';
+import { AiModule } from '../shared/ai/ai.module.js';
+import { AuthModule } from '../shared/auth/auth.module.js';
 import { ChatModule } from './chat/chat.module.js';
-import { LoggerModule } from './common/logger/logger.module.js';
-import { GlobalExceptionFilter } from './common/errors/global-exception.filter.js';
-import { ExamModule } from './exam/exam.module.js';
-import { KnowledgeModule } from './knowledge/knowledge.module.js';
-import { PrismaModule } from './prisma/prisma.module.js';
-import { StudentContextModule } from './student-context/student-context.module.js';
-import { ThreadsModule } from './threads/threads.module.js';
+import { LoggerModule } from '../shared/common/logger/logger.module.js';
+import { GlobalExceptionFilter } from '../shared/common/errors/global-exception.filter.js';
+import { ExamModule } from '../shared/exam/exam.module.js';
+import { KnowledgeModule } from '../shared/knowledge/knowledge.module.js';
+import { PrismaModule } from '../shared/prisma/prisma.module.js';
+import { StudentContextModule } from '../shared/student-context/student-context.module.js';
+import { ThreadsModule } from '../shared/threads/threads.module.js';
 
 /**
- * حزمة الإصدار الأول (v1) — المساعد القديم بكل بنيته المشتركة.
+ * حزمة الإصدار الأول (v1) — المساعد القديم فوق النواة المشتركة في `src/shared`.
  * تُسجَّل وحدها عندما يكون ACTIVE_ASSISTANT = chat/v1.
  */
 @Module({

@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import { AiTicketService } from '../auth/jwt.service.js';
-import { GeminiService, type ChatTurn } from '../ai/gemini.service.js';
-import { PromptBuilder } from '../ai/prompt-builder.js';
-import { AppError } from '../common/errors/app-error.js';
-import { ErrorCode } from '../common/errors/error-codes.js';
-import { ValidationError } from '../common/errors/validation-error.js';
-import { RagService } from '../knowledge/rag.service.js';
-import { ContextService } from '../student-context/context.service.js';
-import type { StudentContext } from '../student-context/context.types.js';
-import { ThreadsService } from '../threads/threads.service.js';
+import { AiTicketService } from '../../shared/auth/jwt.service.js';
+import { GeminiService, type ChatTurn } from '../../shared/ai/gemini.service.js';
+import { PromptBuilder } from '../../shared/ai/prompt-builder.js';
+import { AppError } from '../../shared/common/errors/app-error.js';
+import { ErrorCode } from '../../shared/common/errors/error-codes.js';
+import { ValidationError } from '../../shared/common/errors/validation-error.js';
+import { RagService } from '../../shared/knowledge/rag.service.js';
+import { ContextService } from '../../shared/student-context/context.service.js';
+import type { StudentContext } from '../../shared/student-context/context.types.js';
+import { ThreadsService } from '../../shared/threads/threads.service.js';
 import { QUIZ_QUESTION_SCHEMA, type QuizQuestion } from './quiz.types.js';
 
 @Injectable()

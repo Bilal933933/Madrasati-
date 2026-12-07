@@ -1,23 +1,46 @@
 import 'dotenv/config';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { AppLoggerMiddleware } from './v1/common/logger/app-logger.middleware.js';
-import { V1Module } from './v1/v1.module.js';
-import { V2Module } from './v2/v2.module.js';
+import { ConfigModule } from '@nestjs/config';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { AuthModule } from './shared/auth/auth.module.js';
+import { GlobalExceptionFilter } from './shared/common/errors/global-exception.filter.js';
+import { AppLoggerMiddleware } from './shared/common/logger/app-logger.middleware.js';
+import { LoggerModule } from './shared/common/logger/logger.module.js';
+import { PrismaModule } from './shared/prisma/prisma.module.js';
+import { V3Module } from './v3/v3.module.js';
 
 /**
- * الملف الرئيسي للمشروع — مفتاح نحيف فقط:
- * يستورد حزمة الإصدار الذي نعمل عليه من ملف المتغيرات الواحد (.env → ACTIVE_ASSISTANT).
- * - 'chat' أو 'v1' → حزمة v1 (المساعد الأول).
- * - غيرها (مثل 'smart-assistant' أو 'v2') → حزمة v2 (المساعد الثاني).
+ * جذر التركيب: البنية التحتية (السجلات، الإعدادات، الحدود، القاعدة، المصادقة)
+ * هنا مرة واحدة، وكل حزمة إصدار تضيف نطاقها فقط.
+ *
+ * الحزمة الفعّالة الآن `V3Module` وحدها. لا يوجد تراجع تلقائي بلا إعادة نشر:
+ * للعودة إلى إصدار سابق يُستبدل السطر أدناه ويُبنى من جديد.
+ * (v1 وv2 خارج البناء في `tsconfig.build.json`، لكن كودهما محفوظ في المستودع.)
  */
-const activeAssistant = (process.env.ACTIVE_ASSISTANT ?? 'smart-assistant')
-  .trim()
-  .toLowerCase();
-const VersionModule =
-  activeAssistant === 'chat' || activeAssistant === 'v1' ? V1Module : V2Module;
-
 @Module({
-  imports: [VersionModule],
+  imports: [
+    LoggerModule,
+    ConfigModule.forRoot({ isGlobal: true }),
+    ThrottlerModule.forRoot({
+      throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }],
+      // حارس HTTP فقط؛ حد قناة WebSocket مسؤولية الحزمة نفسها.
+      skipIf: (context) => context.getType() === 'ws',
+    }),
+    PrismaModule,
+    AuthModule,
+    V3Module,
+  ],
+  providers: [
+    {
+      provide: APP_FILTER,
+      useClass: GlobalExceptionFilter,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+  ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {

@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { AiModule } from '../ai/ai.module.js';
-import { KnowledgeModule } from '../knowledge/knowledge.module.js';
-import { StudentContextModule } from '../student-context/student-context.module.js';
-import { ThreadsModule } from '../threads/threads.module.js';
+import { AiModule } from '../../shared/ai/ai.module.js';
+import { KnowledgeModule } from '../../shared/knowledge/knowledge.module.js';
+import { StudentContextModule } from '../../shared/student-context/student-context.module.js';
+import { ThreadsModule } from '../../shared/threads/threads.module.js';
 import { ChatGateway } from './chat.gateway.js';
 import { ChatService } from './chat.service.js';
 
