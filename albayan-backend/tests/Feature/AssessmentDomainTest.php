@@ -66,4 +66,20 @@ class AssessmentDomainTest extends TestCase
         $this->assertArrayNotHasKey('is_correct', $json['questions'][0]['options'][0], 'الطالب يجب ألا يرى is_correct');
         $this->assertArrayNotHasKey('correct_answer', $json['questions'][1], 'الطالب يجب ألا يرى correct_answer');
     }
+
+    public function test_assessment_list_is_light_and_omits_questions(): void
+    {
+        $student = User::create(['name' => 'طالب', 'email' => 'student2@test.com', 'password' => 'secret', 'role' => 'student']);
+        $this->seedAssessmentTree();
+
+        $this->actingAs($student);
+
+        $response = $this->getJson('/api/assessments');
+        $response->assertStatus(200);
+
+        $json = $response->json('data');
+        $this->assertCount(1, $json);
+        $this->assertArrayNotHasKey('questions', $json[0], 'القائمة يجب ألا تحمّل الأسئلة');
+        $this->assertSame('مبدئي', $json[0]['title']);
+    }
 }

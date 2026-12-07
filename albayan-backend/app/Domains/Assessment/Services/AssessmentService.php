@@ -38,8 +38,6 @@ class AssessmentService
             ->when($paragraphId, fn ($q) => $q->where('paragraph_id', $paragraphId))
             ->when($type, fn ($q) => $q->where('type', $type))
             ->withinPublishedLesson()
-            ->with(['questions' => fn ($qq) => $qq->orderBy('sort_order')
-                ->with(['options' => fn ($qo) => $qo->orderBy('sort_order')])])
             ->orderBy('sort_order')
             ->get();
     }
