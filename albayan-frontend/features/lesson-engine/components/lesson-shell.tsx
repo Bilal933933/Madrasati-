@@ -174,19 +174,7 @@ export function LessonShell({
                 const isCurrent = index === currentIndex;
                 const isDone = index < currentIndex;
                 const isLocked = index > currentIndex && !isCompleted;
-                const label = step.screen === "start"
-                  ? "بداية الدرس"
-                  : step.screen === "finish"
-                    ? "إنهاء الرحلة"
-                    : step.screen === "assessment"
-                      ? step.block?.kind === "pre_assessment"
-                        ? "لنعرف من أين نبدأ"
-                        : step.block?.kind === "final_assessment"
-                          ? "الاختبار النهائي"
-                          : "تحقق من الفهم"
-                      : step.block?.kind === "lesson_video"
-                        ? "فيديو تعليمي"
-                        : "شرح الدرس";
+                const label = stepMapLabel(step);
 
                 return (
                   <button
@@ -204,7 +192,7 @@ export function LessonShell({
                     <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold", isDone ? "bg-emerald-500 text-white" : isCurrent ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
                       {isDone ? <Check className="size-3.5" aria-hidden /> : index + 1}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium">{label}</span>
+                    <span className="min-w-0 flex-1 text-sm font-medium leading-snug line-clamp-2">{label}</span>
                     {isCurrent && <span className="text-xs">موضعك الحالي</span>}
                     {isLocked && <span className="text-xs text-muted-foreground">لاحقًا</span>}
                   </button>
@@ -244,19 +232,7 @@ export function LessonShell({
                 const isCurrent = index === currentIndex;
                 const isDone = index < currentIndex;
                 const isLocked = index > currentIndex && !isCompleted;
-                const label = step.screen === "start"
-                  ? "بداية الدرس"
-                  : step.screen === "finish"
-                    ? "إنهاء الرحلة"
-                    : step.screen === "assessment"
-                      ? step.block?.kind === "pre_assessment"
-                        ? "لنعرف من أين نبدأ"
-                        : step.block?.kind === "final_assessment"
-                          ? "الاختبار النهائي"
-                          : "تحقق من الفهم"
-                      : step.block?.kind === "lesson_video"
-                        ? "فيديو تعليمي"
-                        : "شرح الدرس";
+                const label = stepMapLabel(step);
 
                 return (
                   <button
@@ -277,7 +253,7 @@ export function LessonShell({
                     <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold", isDone ? "bg-emerald-500 text-white" : isCurrent ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
                       {isDone ? <Check className="size-3.5" aria-hidden /> : index + 1}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium">{label}</span>
+                    <span className="min-w-0 flex-1 text-sm font-medium leading-snug line-clamp-2">{label}</span>
                     {isCurrent && <span className="text-xs">موضعك الحالي</span>}
                     {isLocked && <span className="text-xs text-muted-foreground">لاحقًا</span>}
                   </button>
@@ -306,6 +282,31 @@ export function LessonShell({
       )}
     </div>
   );
+}
+
+/** عنوان الخطوة في خريطة الدرس — الفقرة تظهر بعنوانها لا بعنوان عام. */
+function stepMapLabel(step: LessonFlowStep): string {
+  if (step.screen === "start") {
+    return "بداية الدرس";
+  }
+  if (step.screen === "finish") {
+    return "إنهاء الرحلة";
+  }
+  if (step.screen === "assessment") {
+    if (step.block?.kind === "pre_assessment") {
+      return "لنعرف من أين نبدأ";
+    }
+    if (step.block?.kind === "final_assessment") {
+      return "الاختبار النهائي";
+    }
+    return "تحقق من الفهم";
+  }
+  if (step.block?.kind === "lesson_video") {
+    return "فيديو تعليمي";
+  }
+  const content = step.content?.type === "content" ? step.content.data : null;
+  const title = content?.kind === "paragraph" ? content.title?.trim() : null;
+  return title || "شرح الدرس";
 }
 
 function getTransitionMeta(step: LessonFlowStep | null) {
