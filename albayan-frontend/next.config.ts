@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8001";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.1.12"],
+  allowedDevOrigins: ["192.168.1.12", "omarchy.tail789b06.ts.net", "omarchy.tail789b06.ts.net:9443"],
   // إخفاء مؤشر التطوير (زر N) الذي قد يحجب عناصر تفاعلية أثناء المعاينة.
   devIndicators: false,
   async rewrites() {

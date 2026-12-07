@@ -7,11 +7,13 @@ import type {
   AiChatMessage,
   AiChatStatus,
   AiMessageDto,
+  AiUserQuestionAnswer,
+  AiUserQuestionPayload,
   QuizQuestion,
 } from "../types/ai-chat.types";
 
 const SOCKET_URL =
-  process.env.NEXT_PUBLIC_AI_SOCKET_URL?.trim() || "http://localhost:3001/chat";
+  process.env.NEXT_PUBLIC_AI_SOCKET_URL?.trim() || "http://localhost:3001/agent";
 
 const READY_TEXT = "جاهز للأسئلة";
 
@@ -62,6 +64,8 @@ export function useAiTutorChat(threadId: string | undefined) {
   const [messages, setMessages] = useState<AiChatMessage[]>([]);
   const [status, setStatus] = useState<AiChatStatus>("idle");
   const [statusText, setStatusText] = useState("");
+  const [pendingQuestion, setPendingQuestion] =
+    useState<AiUserQuestionPayload | null>(null);
   const [loadedFor, setLoadedFor] = useState<string | undefined>(undefined);
 
   /** تحميل جارٍ عندما يختلف threadId عن آخر محادثة حُمّلت فعليًا. */
@@ -165,8 +169,21 @@ export function useAiTutorChat(threadId: string | undefined) {
         if (!mountedRef.current) return;
         assistantIdRef.current = null;
         busyRef.current = false;
+        setPendingQuestion(null);
         setStatus("connected");
         setStatusText(READY_TEXT);
+      });
+
+      socket.on("user-question", (data: AiUserQuestionPayload) => {
+        if (!mountedRef.current || !data?.requestId) return;
+        setPendingQuestion(data);
+        setStatusText("المعلم يحتاج معلومة منك.");
+      });
+
+      socket.on("user-question-cancelled", () => {
+        if (!mountedRef.current) return;
+        setPendingQuestion(null);
+        setStatusText("انتهت مهلة السؤال. أعد إرسال سؤالك إن أردت.");
       });
 
       socket.on(
@@ -193,6 +210,7 @@ export function useAiTutorChat(threadId: string | undefined) {
         if (!mountedRef.current) return;
         assistantIdRef.current = null;
         busyRef.current = false;
+        setPendingQuestion(null);
         setStatus("error");
         setStatusText(data?.message || "حدث خطأ في المعلم الذكي.");
       });
@@ -200,6 +218,7 @@ export function useAiTutorChat(threadId: string | undefined) {
       socket.on("disconnect", () => {
         if (!mountedRef.current) return;
         busyRef.current = false;
+        setPendingQuestion(null);
         setStatus("offline");
         setStatusText("انقطع الاتصال بالمعلم الذكي.");
       });
@@ -248,6 +267,22 @@ export function useAiTutorChat(threadId: string | undefined) {
     [threadId]
   );
 
+  /** إرسال جواب الطالب على أسئلة المعلم؛ الدور يكمل في نفس الطلب. */
+  const answerQuestion = useCallback(
+    (requestId: string, answers: AiUserQuestionAnswer[]): void => {
+      const socket = socketRef.current;
+      if (!socket?.connected || !threadId) return;
+      setPendingQuestion(null);
+      setStatusText("جاري إنشاء الإجابة...");
+      socket.emit("user-answer", {
+        requestId,
+        threadId: Number(threadId),
+        answers,
+      });
+    },
+    [threadId]
+  );
+
   const generateQuestion = useCallback((): void => {
     if (busyRef.current || !threadId) return;
 
@@ -286,7 +321,9 @@ export function useAiTutorChat(threadId: string | undefined) {
     status,
     statusText,
     isLoadingHistory,
+    pendingQuestion,
     sendMessage,
+    answerQuestion,
     generateQuestion,
     logout,
     signIn,

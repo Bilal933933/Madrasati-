@@ -15,6 +15,7 @@ import { Loader } from "@/components/shared/loader";
 import type { UseAiTutorChatReturn } from "../hooks/useAiTutorChat";
 import { ChatMarkdown } from "./chat-markdown";
 import { QuizCard } from "./quiz-card";
+import { UserQuestionCard } from "./user-question-card";
 import { QUICK_PROMPTS } from "../constants/prompts";
 
 /**
@@ -27,7 +28,9 @@ export function AiTutorChat({ chat }: { chat: UseAiTutorChatReturn }) {
     status,
     statusText,
     isLoadingHistory,
+    pendingQuestion,
     sendMessage,
+    answerQuestion,
     generateQuestion,
     signIn,
   } = chat;
@@ -45,7 +48,7 @@ export function AiTutorChat({ chat }: { chat: UseAiTutorChatReturn }) {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollTop = el.scrollHeight;
-  }, [messages, status]);
+  }, [messages, status, pendingQuestion]);
 
   function handleSend(text: string): void {
     const q = text.trim();
@@ -179,7 +182,15 @@ export function AiTutorChat({ chat }: { chat: UseAiTutorChatReturn }) {
               )
             )}
 
-            {busy && (
+            {pendingQuestion && (
+              <UserQuestionCard
+                key={pendingQuestion.requestId}
+                payload={pendingQuestion}
+                onAnswer={answerQuestion}
+              />
+            )}
+
+            {busy && !pendingQuestion && (
               <div className="flex w-full flex-col items-start gap-1.5">
                 <span className="flex items-center gap-1.5 px-1 text-xs font-semibold text-foreground/70">
                   <Sparkles className="size-3.5" aria-hidden />

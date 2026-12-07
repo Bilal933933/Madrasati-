@@ -76,5 +76,36 @@ export interface AiSocketEvents {
   "response-chunk": { chunk: string };
   "response-complete": { success?: boolean; sources?: unknown[] };
   "quiz-question": { question: QuizQuestion };
+  "user-question": AiUserQuestionPayload;
+  "user-question-cancelled": { requestId: string };
   error: { message?: string };
+}
+
+/** خيار واحد في سؤال يطرحه المعلم على الطالب. */
+export interface AiUserQuestionOption {
+  label: string;
+  description?: string;
+}
+
+/** سؤال بنيوي واحد (`ask_user_question`). */
+export interface AiUserQuestion {
+  id: string;
+  question: string;
+  detail?: string;
+  header?: string;
+  options?: AiUserQuestionOption[];
+  multiSelect?: boolean;
+}
+
+/** حمولة حدث `user-question` — طلب واحد بأسئلة قد تكون متعددة. */
+export interface AiUserQuestionPayload {
+  requestId: string;
+  questions: AiUserQuestion[];
+}
+
+/** جواب الطالب على سؤال واحد. */
+export interface AiUserQuestionAnswer {
+  id: string;
+  selected: string[];
+  custom?: string;
 }

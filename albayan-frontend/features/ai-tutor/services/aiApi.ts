@@ -10,9 +10,10 @@ import type {
  * REST endpoints مثل /api/threads تُستدعى مباشرة من المتصفح.
  */
 const SOCKET_URL =
-  process.env.NEXT_PUBLIC_AI_SOCKET_URL?.trim() || "http://localhost:3001/chat";
+  process.env.NEXT_PUBLIC_AI_SOCKET_URL?.trim() || "http://localhost:3001/agent";
 
-const AI_BASE_URL = SOCKET_URL.replace(/\/chat\/?$/, "") || "http://localhost:3001";
+const AI_BASE_URL =
+  SOCKET_URL.replace(/\/(chat|agent)\/?$/, "") || "http://localhost:3001";
 
 export { AI_BASE_URL };
 
