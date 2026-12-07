@@ -1,0 +1,14 @@
+# توحيد أسطر الملفات النصية على LF في كل الأنظمة
+* text=auto eol=lf
+
+# ملفات ثنائية صريحة
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.sqlite binary
