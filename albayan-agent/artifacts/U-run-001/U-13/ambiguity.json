@@ -1,0 +1,18 @@
+{
+  "schema": "U-13/ambiguity@1",
+  "decision": "ESCALATED",
+  "code": "op_key_ambiguous",
+  "status": 409,
+  "issuedKey": null,
+  "securityEvent": {
+    "type": "op_key_ambiguous",
+    "severity": "high",
+    "at": "2026-12-04T08:23:16.819Z",
+    "sessionKey": "S-1",
+    "tool": "get_lesson_content",
+    "openIntents": 2
+  },
+  "newKeysGenerated": 0,
+  "ledgerRowCount": 2,
+  "retryCallPersisted": false
+}

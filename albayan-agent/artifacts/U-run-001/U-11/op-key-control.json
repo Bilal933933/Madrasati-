@@ -1,0 +1,35 @@
+{
+  "schema": "U-11/op-key-control@1",
+  "schemasWithoutKeyField": [
+    "get_lesson_content",
+    "get_student_progress",
+    "get_weak_topics",
+    "save_lesson_progress",
+    "submit_assessment"
+  ],
+  "explicitInjection": {
+    "decision": "REJECT",
+    "code": "op_key_not_allowed",
+    "field": "op_key"
+  },
+  "aliasInjection": {
+    "decision": "REJECT",
+    "code": "op_key_not_allowed",
+    "field": "operation_id"
+  },
+  "identicalArgsViaTwoPaths": {
+    "first": "K-1",
+    "second": "K-2",
+    "differ": true
+  },
+  "keyEqualsArgsHash": false,
+  "sameAttemptIssuedTwice": {
+    "x": "K2-1",
+    "y": "K2-1",
+    "same": true
+  },
+  "keyFactoryCalls": {
+    "firstPath": 2,
+    "secondPath": 1
+  }
+}

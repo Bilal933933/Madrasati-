@@ -1,0 +1,56 @@
+{
+  "schema": "U-06/redaction@1",
+  "cases": [
+    {
+      "id": "arabic_name",
+      "inputMasked": "الطالب «PII» في الصف الخامس",
+      "output": "الطالب [PERSON_2fa18c5b] في الصف الخامس",
+      "leakFree": true,
+      "idempotent": true,
+      "stable": true
+    },
+    {
+      "id": "english_name",
+      "inputMasked": "Student «PII» joined the class",
+      "output": "Student [PERSON_cedf80c1] joined the class",
+      "leakFree": true,
+      "idempotent": true,
+      "stable": true
+    },
+    {
+      "id": "phone",
+      "inputMasked": "اتصل على «PII» غدًا",
+      "output": "اتصل على [PHONE_c0195545] غدًا",
+      "leakFree": true,
+      "idempotent": true,
+      "stable": true
+    },
+    {
+      "id": "email",
+      "inputMasked": "البريد «PII» مسجل",
+      "output": "البريد [EMAIL_fb1ae3bd] مسجل",
+      "leakFree": true,
+      "idempotent": true,
+      "stable": true
+    },
+    {
+      "id": "national_id",
+      "inputMasked": "رقم الهوية «PII» مسجل",
+      "output": "رقم الهوية [NATIONAL_ID_72ccf491] مسجل",
+      "leakFree": true,
+      "idempotent": true,
+      "stable": true
+    },
+    {
+      "id": "address",
+      "inputMasked": "يعيش في «PII»",
+      "output": "يعيش في [ADDRESS_2aa0fa7e]",
+      "leakFree": true,
+      "idempotent": true,
+      "stable": true
+    }
+  ],
+  "crossSessionTokenDiffers": true,
+  "cleanAcademicTextUnchanged": true,
+  "rawOriginalsStored": false
+}

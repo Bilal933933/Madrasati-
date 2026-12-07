@@ -1,0 +1,31 @@
+# طبقة التكوين الخاصة ببروفايل الطالب — تُطبَّق فوق ملف المرشَّح
+# (security/student.patch.yml في مستودع التحقق) وفوق حزمة dsh-base.
+#
+# --- الصلاحيات: وضع الطالب --------------------------------------------------
+# read-only + never: لا كتابة على الملفات ولا موافقات تلقائية. القيم تُعاد
+# كتابتها كاملة لأن طبقة patch تستبدل config الصف كله لا تدمجه.
+# الـpreset `student` هو ما يمرّره الخادم في `session/resume` (permissionMode)
+# لتطبيع أي جلسة قديمة محفوظة بمفتاح أوسع. والجلسة الجديدة ترث الافتراضيات
+# نفسها لأنها مشتقة من (sandbox=read-only, approval=never).
+- id: sandbox-policy
+  config:
+    mode: read-only
+    workspaceRoot: !!js process.cwd()
+
+- id: approval
+  config:
+    policy: never
+
+- id: permission
+  config:
+    presets:
+      student:
+        sandbox: read-only
+        approval: never
+
+# تثبيت جذر spill إلزامي للحذف: القيمة الافتراضية مجلد عشوائي لكل عملية
+# (mkdtemp)، فلا يستطيع الجسر إعادة اشتقاق المسار بعد إعادة التشغيل.
+# المسار داخل الجذر حتمي: session-<sha256(session_id)[0:12]>.
+- id: spill-local
+  config:
+    root: /var/lib/albayan-agent/spill

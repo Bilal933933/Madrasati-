@@ -1,0 +1,44 @@
+{
+  "schema": "U-08/guard@1",
+  "dirty": {
+    "decision": "REJECT",
+    "code": "tool_result_identity_leak",
+    "fields": [
+      {
+        "path": "studentName",
+        "kind": "identity_key"
+      },
+      {
+        "path": "email",
+        "kind": "identity_key"
+      },
+      {
+        "path": "email",
+        "kind": "pii_value",
+        "types": [
+          "EMAIL"
+        ]
+      }
+    ]
+  },
+  "clean": {
+    "decision": "ACCEPT"
+  },
+  "phoneLeak": {
+    "decision": "REJECT",
+    "fields": [
+      {
+        "path": "blocks[0].text",
+        "kind": "pii_value",
+        "types": [
+          "PHONE"
+        ]
+      }
+    ]
+  },
+  "unknownTool": {
+    "decision": "REJECT",
+    "code": "unknown_tool"
+  },
+  "passesResultPayloadThrough": false
+}

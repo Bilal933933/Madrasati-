@@ -1,0 +1,25 @@
+{
+  "schema": "U-05/binding@1",
+  "decisions": [
+    {
+      "name": "known_root",
+      "decision": "ALLOW",
+      "code": null
+    },
+    {
+      "name": "unknown_root",
+      "decision": "DENY",
+      "code": "binding_unknown_root"
+    },
+    {
+      "name": "missing_agent",
+      "decision": "DENY",
+      "code": "binding_no_agent"
+    },
+    {
+      "name": "nested_agent",
+      "decision": "DENY",
+      "code": "binding_nested"
+    }
+  ]
+}

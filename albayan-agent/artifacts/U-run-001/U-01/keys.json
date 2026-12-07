@@ -1,0 +1,22 @@
+{
+  "schema": "U-01/keys@1",
+  "sameAttemptIssuedTwice": {
+    "decision": "REUSED",
+    "opKey": "00000000-0000-4000-8000-000000000001"
+  },
+  "sameAttemptAcrossThreeRestarts": [
+    "00000000-0000-4000-8000-000000000001",
+    "00000000-0000-4000-8000-000000000001",
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "initialOpKey": "00000000-0000-4000-8000-000000000001",
+  "changedArgsSameAttempt": {
+    "decision": "REJECT",
+    "code": "op_key_conflict",
+    "opKeyUnchanged": true,
+    "argsHashChanged": true
+  },
+  "distinctAttemptSameArgsOpKey": "00000000-0000-4000-8000-000000000002",
+  "keyIsNotArgsHash": true,
+  "argsHashOrderInvariant": true
+}

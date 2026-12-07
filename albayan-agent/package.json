@@ -1,0 +1,13 @@
+{
+  "name": "@madrasati/albayan-agent-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure core contracts for albayan-agent. No I/O, no runtime, no external dependencies.",
+  "engines": {
+    "node": ">=26.13.1"
+  },
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

@@ -1,0 +1,21 @@
+✔ U-01 — op_key stability across retries and restarts; args_hash sensitivity (20.458059ms)
+✔ U-02 — same op_key with different args_hash is rejected with zero side effects (21.500412ms)
+✔ U-03 — ledger state machine rejects every unlisted transition explicitly (20.855762ms)
+✔ U-04 — reconciliation never produces an execute outcome (12.273672ms)
+✔ U-05 — binding resolution fails closed with distinct codes (3.87943ms)
+✔ U-06 — redaction removes PII, is idempotent, and keeps stable per-session tokens (26.424759ms)
+✔ U-07 — five tool contracts declare timeouts and expose no identity fields (23.62521ms)
+✔ U-08 — tool results carrying identity are rejected whole, never sanitized (6.724614ms)
+✔ U-09 — student context contains academic data only (5.750741ms)
+✔ U-10 — retention calculator applies 30/365 boundaries and is idempotent (9.871427ms)
+✔ U-11 — the model cannot choose, inject, or infer op_key (10.034186ms)
+✔ U-12 — original op_key is recovered from the durable attempt after resume (11.002879ms)
+✔ U-13 — ambiguous open intents escalate without issuing a key (11.03569ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 860.447176

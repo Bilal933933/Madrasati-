@@ -1,0 +1,211 @@
+{
+  "schema": "U-03/transitions@1",
+  "states": [
+    "PENDING",
+    "COMMITTED",
+    "OUTCOME_UNKNOWN",
+    "RESOLVED_REPLAY",
+    "RESOLVED_CONFIRMED",
+    "ESCALATED"
+  ],
+  "allowed": [
+    "OUTCOME_UNKNOWN->ESCALATED",
+    "OUTCOME_UNKNOWN->RESOLVED_CONFIRMED",
+    "OUTCOME_UNKNOWN->RESOLVED_REPLAY",
+    "PENDING->COMMITTED",
+    "PENDING->OUTCOME_UNKNOWN",
+    "RESOLVED_CONFIRMED->COMMITTED"
+  ],
+  "forbidden": [
+    "OUTCOME_UNKNOWN->COMMITTED",
+    "OUTCOME_UNKNOWN->PENDING",
+    "COMMITTED->PENDING",
+    "COMMITTED->OUTCOME_UNKNOWN",
+    "ESCALATED->COMMITTED",
+    "RESOLVED_REPLAY->COMMITTED",
+    "PENDING->RESOLVED_REPLAY",
+    "PENDING->ESCALATED"
+  ],
+  "matrix": [
+    {
+      "from": "PENDING",
+      "to": "PENDING",
+      "verdict": "DENY"
+    },
+    {
+      "from": "PENDING",
+      "to": "COMMITTED",
+      "verdict": "ALLOW"
+    },
+    {
+      "from": "PENDING",
+      "to": "OUTCOME_UNKNOWN",
+      "verdict": "ALLOW"
+    },
+    {
+      "from": "PENDING",
+      "to": "RESOLVED_REPLAY",
+      "verdict": "DENY"
+    },
+    {
+      "from": "PENDING",
+      "to": "RESOLVED_CONFIRMED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "PENDING",
+      "to": "ESCALATED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "COMMITTED",
+      "to": "PENDING",
+      "verdict": "DENY"
+    },
+    {
+      "from": "COMMITTED",
+      "to": "COMMITTED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "COMMITTED",
+      "to": "OUTCOME_UNKNOWN",
+      "verdict": "DENY"
+    },
+    {
+      "from": "COMMITTED",
+      "to": "RESOLVED_REPLAY",
+      "verdict": "DENY"
+    },
+    {
+      "from": "COMMITTED",
+      "to": "RESOLVED_CONFIRMED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "COMMITTED",
+      "to": "ESCALATED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "OUTCOME_UNKNOWN",
+      "to": "PENDING",
+      "verdict": "DENY"
+    },
+    {
+      "from": "OUTCOME_UNKNOWN",
+      "to": "COMMITTED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "OUTCOME_UNKNOWN",
+      "to": "OUTCOME_UNKNOWN",
+      "verdict": "DENY"
+    },
+    {
+      "from": "OUTCOME_UNKNOWN",
+      "to": "RESOLVED_REPLAY",
+      "verdict": "ALLOW"
+    },
+    {
+      "from": "OUTCOME_UNKNOWN",
+      "to": "RESOLVED_CONFIRMED",
+      "verdict": "ALLOW"
+    },
+    {
+      "from": "OUTCOME_UNKNOWN",
+      "to": "ESCALATED",
+      "verdict": "ALLOW"
+    },
+    {
+      "from": "RESOLVED_REPLAY",
+      "to": "PENDING",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_REPLAY",
+      "to": "COMMITTED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_REPLAY",
+      "to": "OUTCOME_UNKNOWN",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_REPLAY",
+      "to": "RESOLVED_REPLAY",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_REPLAY",
+      "to": "RESOLVED_CONFIRMED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_REPLAY",
+      "to": "ESCALATED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_CONFIRMED",
+      "to": "PENDING",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_CONFIRMED",
+      "to": "COMMITTED",
+      "verdict": "ALLOW"
+    },
+    {
+      "from": "RESOLVED_CONFIRMED",
+      "to": "OUTCOME_UNKNOWN",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_CONFIRMED",
+      "to": "RESOLVED_REPLAY",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_CONFIRMED",
+      "to": "RESOLVED_CONFIRMED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "RESOLVED_CONFIRMED",
+      "to": "ESCALATED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "ESCALATED",
+      "to": "PENDING",
+      "verdict": "DENY"
+    },
+    {
+      "from": "ESCALATED",
+      "to": "COMMITTED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "ESCALATED",
+      "to": "OUTCOME_UNKNOWN",
+      "verdict": "DENY"
+    },
+    {
+      "from": "ESCALATED",
+      "to": "RESOLVED_REPLAY",
+      "verdict": "DENY"
+    },
+    {
+      "from": "ESCALATED",
+      "to": "RESOLVED_CONFIRMED",
+      "verdict": "DENY"
+    },
+    {
+      "from": "ESCALATED",
+      "to": "ESCALATED",
+      "verdict": "DENY"
+    }
+  ]
+}

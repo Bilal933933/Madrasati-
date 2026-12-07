@@ -1,0 +1,250 @@
+{
+  "schema": "U-07/contracts@1",
+  "toolCount": 5,
+  "audit": {
+    "decision": "PASS",
+    "findings": []
+  },
+  "timeouts": [
+    {
+      "name": "get_lesson_content",
+      "timeoutMs": 20000
+    },
+    {
+      "name": "get_student_progress",
+      "timeoutMs": 20000
+    },
+    {
+      "name": "get_weak_topics",
+      "timeoutMs": 20000
+    },
+    {
+      "name": "save_lesson_progress",
+      "timeoutMs": 20000
+    },
+    {
+      "name": "submit_assessment",
+      "timeoutMs": 20000
+    }
+  ],
+  "inputSchemas": [
+    {
+      "name": "get_lesson_content",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lessonId"
+        ]
+      }
+    },
+    {
+      "name": "get_student_progress",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subjectId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subjectId"
+        ]
+      }
+    },
+    {
+      "name": "get_weak_topics",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subjectId": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "subjectId"
+        ]
+      }
+    },
+    {
+      "name": "save_lesson_progress",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "started",
+              "completed"
+            ]
+          },
+          "score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lessonId",
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "submit_assessment",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assessmentId": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "assessmentId",
+          "answers"
+        ]
+      }
+    }
+  ],
+  "outputSchemas": [
+    {
+      "name": "get_lesson_content",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array"
+          },
+          "citations": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "lessonId",
+          "title",
+          "blocks",
+          "citations"
+        ]
+      }
+    },
+    {
+      "name": "get_student_progress",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subjectId": {
+            "type": "string"
+          },
+          "completedLessons": {
+            "type": "number"
+          },
+          "totalLessons": {
+            "type": "number"
+          },
+          "averageScore": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "subjectId",
+          "completedLessons",
+          "totalLessons",
+          "averageScore"
+        ]
+      }
+    },
+    {
+      "name": "get_weak_topics",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topics": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "topics"
+        ]
+      }
+    },
+    {
+      "name": "save_lesson_progress",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "lessonId",
+          "saved"
+        ]
+      }
+    },
+    {
+      "name": "submit_assessment",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assessmentId": {
+            "type": "string"
+          },
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assessmentId",
+          "accepted"
+        ]
+      }
+    }
+  ],
+  "negativeControl": {
+    "decision": "FAIL",
+    "findings": [
+      {
+        "code": "timeout",
+        "tool": "get_lesson_content",
+        "value": 0
+      },
+      {
+        "code": "identity_field",
+        "tool": "get_student_progress",
+        "where": "input",
+        "key": "studentId"
+      }
+    ]
+  }
+}

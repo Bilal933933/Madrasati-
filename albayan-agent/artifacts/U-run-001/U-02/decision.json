@@ -1,0 +1,20 @@
+{
+  "schema": "U-02/decision@1",
+  "sameOpKeyDifferentArgs": {
+    "decision": "REJECT",
+    "code": "op_key_conflict",
+    "status": 409,
+    "securityEvent": "op_key_conflict",
+    "sideEffects": 0
+  },
+  "sameOpKeySameArgs": {
+    "decision": "REPLAY",
+    "result": {
+      "lessonId": "L-1",
+      "saved": true
+    },
+    "sideEffects": 0
+  },
+  "argsHash1": "281f742ad7c2d3026dabaccea088bba598459f80efe247fe6cb23b85b80aa191",
+  "argsHash2": "64670720dd1492ba5718fe1a2b2ac226f1ac84a9602b57c5530eff69cbc6f7e9"
+}

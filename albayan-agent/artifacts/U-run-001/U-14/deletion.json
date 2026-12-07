@@ -1,0 +1,18 @@
+{
+  "schema": "U-14/deletion@1",
+  "knownSpillVector": "session-d98f0ac67973",
+  "lineage": [
+    "thread-1",
+    "thread-2"
+  ],
+  "first": {
+    "status": "DELETED",
+    "residual": 0,
+    "sessions": 2
+  },
+  "retry": {
+    "status": "NOT_FOUND"
+  },
+  "siblingSurvives": true,
+  "busy": "SESSION_BUSY"
+}

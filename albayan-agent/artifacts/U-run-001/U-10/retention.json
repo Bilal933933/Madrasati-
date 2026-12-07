@@ -1,0 +1,41 @@
+{
+  "schema": "U-10/retention@1",
+  "boundaries": {
+    "transcriptDaysInclusive": 30,
+    "operationalDaysInclusive": 365
+  },
+  "table": [
+    {
+      "ageDays": 10,
+      "action": "KEEP",
+      "audit": false
+    },
+    {
+      "ageDays": 29.9,
+      "action": "KEEP",
+      "audit": false
+    },
+    {
+      "ageDays": 30,
+      "action": "DELETE_CONTENT",
+      "audit": false
+    },
+    {
+      "ageDays": 31,
+      "action": "DELETE_CONTENT",
+      "audit": false
+    },
+    {
+      "ageDays": 365,
+      "action": "DELETE_ALL",
+      "audit": true
+    },
+    {
+      "ageDays": 400,
+      "action": "DELETE_ALL",
+      "audit": true
+    }
+  ],
+  "afterContentDelete": "NOOP_METADATA_KEPT",
+  "afterFullDelete": "NOOP_ALREADY_DELETED"
+}

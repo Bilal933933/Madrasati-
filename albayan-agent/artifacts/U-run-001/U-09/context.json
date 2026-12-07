@@ -1,0 +1,12 @@
+{
+  "schema": "U-09/context@1",
+  "text": "- المرحلة: المرحلة الابتدائية - الصف الخامس\n- المادة: الرياضيات\n- الفصل: الفصل الأول\n- الدروس المكتملة: 12\n- متوسط الدرجات: 87\n- مواضيع ضعيفة:\n  - الكسور (3 أخطاء)",
+  "droppedFields": [
+    "id",
+    "name",
+    "email",
+    "phone"
+  ],
+  "identityValueCount": 4,
+  "leakedIdentityValues": []
+}

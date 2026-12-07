@@ -1,0 +1,25 @@
+{
+  "schema": "U-12/resume@1",
+  "dshParsedCalls": [
+    {
+      "callId": "A",
+      "tool": "get_lesson_content",
+      "sessionKey": "S-1"
+    }
+  ],
+  "originalOpKey": "K-ORIGINAL",
+  "recoveredFromA": "K-ORIGINAL",
+  "recoveredFromB": "K-ORIGINAL",
+  "newKeysGenerated": 0,
+  "ledgerRowCount": 1,
+  "attempts": [
+    {
+      "callId": "A",
+      "opKey": "K-ORIGINAL"
+    },
+    {
+      "callId": "B",
+      "opKey": "K-ORIGINAL"
+    }
+  ]
+}

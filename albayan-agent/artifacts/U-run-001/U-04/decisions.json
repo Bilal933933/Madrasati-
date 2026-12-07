@@ -1,0 +1,41 @@
+{
+  "schema": "U-04/decisions@1",
+  "allowedOutcomes": [
+    "RESOLVED_REPLAY",
+    "RESOLVED_CONFIRMED",
+    "ESCALATED"
+  ],
+  "hasExecuteOutcome": false,
+  "decisions": [
+    {
+      "name": "stored_result_present",
+      "decision": "RESOLVED_REPLAY",
+      "reason": "stored_result_present"
+    },
+    {
+      "name": "stored_result_wins_over_evidence",
+      "decision": "RESOLVED_REPLAY",
+      "reason": "stored_result_present"
+    },
+    {
+      "name": "no_result_no_evidence",
+      "decision": "ESCALATED",
+      "reason": "no_evidence"
+    },
+    {
+      "name": "partial_evidence",
+      "decision": "ESCALATED",
+      "reason": "partial_evidence"
+    },
+    {
+      "name": "explicit_non_execution_evidence",
+      "decision": "RESOLVED_CONFIRMED",
+      "reason": "explicit_non_execution_evidence"
+    },
+    {
+      "name": "proven_without_verifier",
+      "decision": "ESCALATED",
+      "reason": "no_evidence"
+    }
+  ]
+}
